@@ -655,6 +655,48 @@
         "ref": "",
         "prev": "17b0168443e4b9690bd340fe945e065a27f10f995f445294e5875d04408ae70d",
         "hash": "b76acc41e9e894546bedee25d79cab0cf9dc7c35a0b0cc2f4adb08b3d1a9e649"
+      },
+      {
+        "seq": 38,
+        "ts": "2026-11-29T19:10:00.000Z",
+        "member": "Ujala Ali Qureshi",
+        "process": "P10",
+        "story": "",
+        "hours": 1,
+        "description": "Reviewed latest repo/web revoke changes, updated USER_GUIDE.md (removed KVKK compliant from Part 1 and updated revocation steps to match Section 4 in web/issue.html), and opened PR #25.",
+        "evidence": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/25",
+        "kind": "work",
+        "ref": "",
+        "prev": "b76acc41e9e894546bedee25d79cab0cf9dc7c35a0b0cc2f4adb08b3d1a9e649",
+        "hash": "cdcf9bb053bc806e22a9aac9a6ad2cdf970beaee45bcf722457637c80b9260ad"
+      },
+      {
+        "seq": 39,
+        "ts": "2026-11-29T19:13:00.000Z",
+        "member": "Ujala Ali Qureshi",
+        "process": "P09",
+        "story": "",
+        "hours": 3.5,
+        "description": "Finalized END_TO_END_TEST_REPORT.md: synced with main, verified live Sepolia Valid and Revoked certificates on GitHub Pages, ran 10-trial cellular mobile-data O1 benchmark (median 0.30 s, max 1.75 s), integrated O1 Wi-Fi results (median 0.61 s), organized and pushed 9 screenshots. Builds on 0.5 h local draft in entry 20. Opened PR #26.",
+        "evidence": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/26",
+        "kind": "work",
+        "ref": "",
+        "prev": "cdcf9bb053bc806e22a9aac9a6ad2cdf970beaee45bcf722457637c80b9260ad",
+        "hash": "7ce96bd79f7b6f1f8a44005b7d726a3182586864b27283a445a6e5b64aef59f0"
+      },
+      {
+        "seq": 40,
+        "ts": "2026-11-29T19:16:00.000Z",
+        "member": "Ujala Ali Qureshi",
+        "process": "P05",
+        "story": "",
+        "hours": 3,
+        "description": "Retroactive 13-15 Nov: implemented verify.html with live Sepolia contract calls, wallet-free read-only verification via public RPC fallbacks, and PDF/JSON hash extraction. Assigned by Raghd on 13 Nov with 48-hour deadline, delivered 15 Nov. Not pushed to Git at the time as another verify.html was already on main. Documented as Draft PR #27.",
+        "evidence": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/27",
+        "kind": "work",
+        "ref": "",
+        "prev": "7ce96bd79f7b6f1f8a44005b7d726a3182586864b27283a445a6e5b64aef59f0",
+        "hash": "6c289e275e0d3ee5b97d7158ba90a56e4b0fb1f5228e39c6c30cd1a67e310444"
       }
     ],
     "repo": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
