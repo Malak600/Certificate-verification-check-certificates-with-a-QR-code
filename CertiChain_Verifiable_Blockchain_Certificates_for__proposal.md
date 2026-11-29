@@ -35,7 +35,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 
 ### Work log
 
-31 entries; chain intact; head fingerprint 713c4c47812172f087a16d20b3fbbd6373387e669efb9492fc90a7f05a41d4ed.
+45 entries; chain intact; head fingerprint eee8adab31ea2ca3984dc4010afba2725a69a4a7fbc56f5a559841b5265d4bce.
 
 | No. | Time (UTC) | Member | Process | Hours | What | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -70,6 +70,20 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 | 29 | 2026-11-23 14:34 | Malak Alfakavi | Verification | 0.5 | On 23 Nov ran the O1 phone timing test over Wi-Fi: median 0.61 s in Chrome over 9 tries, 0.31 to 0.83 s on a first visit in incognito, 11.46 s inside the WhatsApp in-app browser. Target under 10 s met in Chrome. |  |
 | 30 | 2026-11-26 20:26 | Mohammed Ammar | Implementation | 1 | On 24 Nov wrote the step-by-step run guide in service/README.md for the club trial and fixed it after review | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/commit/75ba647 |
 | 31 | 2026-11-26 20:27 | Raghd Alfakavi | Stakeholder needs and requirements | 0.5 | On 25 Nov Contacted Asmaa (IKU Computer Club events coordinator) and agreed the club trial date: 7 December 2026 at the club's workshop. |  |
+| 32 | 2026-11-27 16:10 | Mohammed Ammar | Implementation | 5 | On 22 Oct implemented the core certificate generator and storage service (PR #1): CSV parser, W3C VC JSON-LD builder, SHACL validator, QR generator, PDF generator, batch orchestrator, and unit/integration tests. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/1 |
+| 33 | 2026-11-27 16:12 | Mohammed Ammar | Implementation | 3 | On 30 Oct refactored certificate hashing to pure RFC 8785 canonical JSON + SHA-256 and updated verification URL helpers and demo script (PR #2). | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/2 |
+| 34 | 2026-11-27 16:15 | Mohammed Ammar | Verification | 2.5 | On 13-16 Nov reviewed and merged HASHING.md spec (PR #3), verified exact canonical SHA-256 hash parity for PR #6, and ran the 30-certificate milestone batch test. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/3 |
+| 35 | 2026-11-27 16:17 | Mohammed Ammar | Verification | 1.5 | On 17 Nov reviewed, tested locally, and approved PR #9 (SHACL validation on real certificates, DejaVu Unicode PDF font support, and GitHub Pages QR links). | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/9 |
+| 36 | 2026-11-27 16:37 | Mohamad Mahfouz Khalil | Implementation | 4 | On 22 Oct created the JSON-LD context (schema/context.jsonld), SHACL validation shape (schema/certificate-shape.ttl), schema README, and initial GitHub Actions CI workflow (.github/workflows/ci.yml). | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/commit/d1ac7c4 |
+| 37 | 2026-11-27 16:39 | Mohamad Mahfouz Khalil | Verification | 3.5 | On 19 Nov implemented batch issuance and PDF-embedded certificate verification tests, updated hashingSpec.test.js, and authored the batch end-to-end verification report (PR #12). | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/12 |
+| 38 | 2026-11-29 19:10 | Ujala Ali Qureshi | Transition | 1 | Reviewed latest repo/web revoke changes, updated USER_GUIDE.md (removed KVKK compliant from Part 1 and updated revocation steps to match Section 4 in web/issue.html), and opened PR #25. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/25 |
+| 39 | 2026-11-29 19:13 | Ujala Ali Qureshi | Verification | 3.5 | Finalized END_TO_END_TEST_REPORT.md: synced with main, verified live Sepolia Valid and Revoked certificates on GitHub Pages, ran 10-trial cellular mobile-data O1 benchmark (median 0.30 s, max 1.75 s), integrated O1 Wi-Fi results (median 0.61 s), organized and pushed 9 screenshots. Builds on 0.5 h local draft in entry 20. Opened PR #26. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/26 |
+| 40 | 2026-11-29 19:16 | Ujala Ali Qureshi | Design definition | 3 | Retroactive 13-15 Nov: implemented verify.html with live Sepolia contract calls, wallet-free read-only verification via public RPC fallbacks, and PDF/JSON hash extraction. Assigned by Raghd on 13 Nov with 48-hour deadline, delivered 15 Nov. Not pushed to Git at the time as another verify.html was already on main. Documented as Draft PR #27. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/27 |
+| 41 | 2026-11-29 21:26 | Malak Alfakavi | Implementation | 0.25 | Team lead correction on the instructor's advice: PR #2 changed 58 lines; 1 hour is supported by the evidence, so 2 of the 3 hours in entry 33 should not be counted. |  |
+| 42 | 2026-11-29 21:27 | Malak Alfakavi | Implementation | 0.25 | Team lead correction on the instructor's advice: PR #2 changed 58 lines; 1 hour is supported by the evidence, so 2 of the 3 hours in entry 33 should not be counted. |  |
+| 43 | 2026-11-29 21:28 | Malak Alfakavi | Verification | 0.25 | Team lead correction on the instructor's advice: GitHub shows no review by this member on PR #3 and no record of the hash check or batch test; entry 34 should not be counted. |  |
+| 44 | 2026-11-29 21:29 | Malak Alfakavi | Verification | 0.25 | Team lead correction on the instructor's advice: GitHub shows no approving review on PR #9, only the merge; entry 35 should not be counted. |  |
+| 45 | 2026-11-29 21:32 | Malak Alfakavi | Verification | 1 | On 29 Nov reviewed PR #25-#27 and checked the work log against GitHub with AI assistance, and protected the main branch so every change needs a reviewed pull request. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/26 |
 
 ## 1. Mission
 
@@ -339,5 +353,5 @@ Project grade 100 (60%), team grade 100 (20%), individual contribution (20%).
 | Raghd Alfakavi | 2200002698 | 100 | 100 |
 | Mohammed Ammar | 2200002676 | 100 | 100 |
 | Mohamad Mahfouz Khalil | 2200009092 | 100 | 100 |
-| Ujala Ali Qureshi | 2400003598 | 44 | 88.8 |
+| Ujala Ali Qureshi | 2400003598 | 100 | 100 |
 
