@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-29T21:33:05.626Z",
+ "saved": "2026-11-29T21:44:12.392Z",
  "proposal": {
   "course": "SEN0401",
   "semester": "2026-2027 Fall",
@@ -767,6 +767,20 @@
     "ref": "",
     "prev": "61d8f69e5d746050e6d338f15ac032644a5e2799fa3564a181a8a6325440d905",
     "hash": "eee8adab31ea2ca3984dc4010afba2725a69a4a7fbc56f5a559841b5265d4bce"
+   },
+   {
+    "seq": 46,
+    "ts": "2026-11-29T21:44:08.197Z",
+    "member": "Malak Alfakavi",
+    "process": "P07",
+    "story": "",
+    "hours": 0.25,
+    "description": "Entry 41 was the first try of the correction for entry 33 and was saved with the wrong kind by mistake; entry 42 replaces it, so entry 41 should not be counted.",
+    "evidence": "",
+    "kind": "correction",
+    "ref": "41",
+    "prev": "eee8adab31ea2ca3984dc4010afba2725a69a4a7fbc56f5a559841b5265d4bce",
+    "hash": "944a96f151318df13ffae04ccf2484096e06d03c2c3af6f14e259fca0e7ae594"
    }
   ],
   "repo": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",

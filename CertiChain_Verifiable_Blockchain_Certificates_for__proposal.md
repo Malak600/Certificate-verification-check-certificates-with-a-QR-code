@@ -35,7 +35,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 
 ### Work log
 
-45 entries; chain intact; head fingerprint eee8adab31ea2ca3984dc4010afba2725a69a4a7fbc56f5a559841b5265d4bce.
+46 entries; chain intact; head fingerprint 944a96f151318df13ffae04ccf2484096e06d03c2c3af6f14e259fca0e7ae594.
 
 | No. | Time (UTC) | Member | Process | Hours | What | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -84,6 +84,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 | 43 | 2026-11-29 21:28 | Malak Alfakavi | Verification | 0.25 | Team lead correction on the instructor's advice: GitHub shows no review by this member on PR #3 and no record of the hash check or batch test; entry 34 should not be counted. |  |
 | 44 | 2026-11-29 21:29 | Malak Alfakavi | Verification | 0.25 | Team lead correction on the instructor's advice: GitHub shows no approving review on PR #9, only the merge; entry 35 should not be counted. |  |
 | 45 | 2026-11-29 21:32 | Malak Alfakavi | Verification | 1 | On 29 Nov reviewed PR #25-#27 and checked the work log against GitHub with AI assistance, and protected the main branch so every change needs a reviewed pull request. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/26 |
+| 46 | 2026-11-29 21:44 | Malak Alfakavi | Implementation | 0.25 | Entry 41 was the first try of the correction for entry 33 and was saved with the wrong kind by mistake; entry 42 replaces it, so entry 41 should not be counted. |  |
 
 ## 1. Mission
 
