@@ -35,7 +35,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 
 ### Work log
 
-47 entries; chain intact; head fingerprint fd5a1718698fd763c4c95b07445869c4b22047117dfbbe7e0445059b30ccbe5a.
+48 entries; chain intact; head fingerprint 24990228d74812519fdd1906bcc34dcaea0b6a2e8126369c2a184de7c7aeeed1.
 
 | No. | Time (UTC) | Member | Process | Hours | What | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -86,6 +86,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 | 45 | 2026-11-29 21:32 | Malak Alfakavi | Verification | 1 | On 29 Nov reviewed PR #25-#27 and checked the work log against GitHub with AI assistance, and protected the main branch so every change needs a reviewed pull request. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/26 |
 | 46 | 2026-11-29 21:44 | Malak Alfakavi | Implementation | 0.25 | Entry 41 was the first try of the correction for entry 33 and was saved with the wrong kind by mistake; entry 42 replaces it, so entry 41 should not be counted. |  |
 | 47 | 2026-11-30 15:55 | Raghd Alfakavi | Verification | 1 | Dry run of the full flow on my laptop: issued 2 certificates on Sepolia with the new issue page, scanned the QR on my phone (Genuine, 0.4 s) and checked the PDF upload on the verify page. Found that Connect MetaMask fails when issue.html is opened as a file; reported it, then tested and approved the fixes (PR #31, #32) and the new design (PR #30). | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/31 |
+| 48 | 2026-11-30 16:11 | Malak Alfakavi | Design definition | 0.5 | Asked for a professional redesign of the verify and issue pages for the final demo, reviewed three demo versions (screenshots and phone GIF) and requested the changes: animated chain background, university-style look, navy background on the whole page. Approved and merged PR #30 and reviewed Raghd's work log PR #33. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/30 |
 
 ## 1. Mission
 
