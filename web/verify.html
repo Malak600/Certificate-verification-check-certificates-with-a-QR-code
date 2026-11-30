@@ -3,82 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CertiChain – Verify a certificate</title>
+<title>Certificate verification · IKU Computer Club</title>
+<meta name="description" content="Check that an IKU Computer Club certificate is genuine. The check reads the Ethereum blockchain directly; no wallet or account needed.">
+<meta name="theme-color" content="#0b1838">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body { font-family: system-ui, sans-serif; background: #f4f6f8; color: #1f2a2e; margin: 0; padding: 24px 16px; }
-  .card { max-width: 640px; margin: 0 auto 20px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
-  h1 { margin: 0 0 4px; font-size: 1.5rem; }
-  h2 { margin: 0 0 12px; font-size: 1.1rem; }
-  p.sub { margin: 0 0 8px; color: #5b6b70; }
-  .hint { color: #5b6b70; font-size: .9rem; }
-  label { display: block; font-weight: 600; margin: 12px 0 4px; }
-  input[type=text] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5d1; border-radius: 8px; font-size: .95rem; font-family: ui-monospace, monospace; }
-  button { padding: 12px 18px; font-size: 1rem; border: 0; border-radius: 8px; cursor: pointer; background: #1c6e8c; color: #fff; margin-top: 12px; }
-  button.small { padding: 6px 10px; font-size: .85rem; background: #5b6b70; margin: 4px 4px 0 0; }
-  .or { text-align: center; color: #5b6b70; margin: 16px 0 4px; }
-  .result { border-radius: 12px; padding: 20px; text-align: center; }
-  .result .big { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
-  .result.valid   { background: #ddefe3; color: #1e5c37; }
-  .result.revoked { background: #fdecd8; color: #8a4a12; }
-  .result.notfound{ background: #f8dddd; color: #8c1d1d; }
-  .result.wait    { background: #eef2ef; color: #1f2a2e; }
-  .details { text-align: left; margin-top: 12px; font-size: .95rem; }
-  .details div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid rgba(0,0,0,.08); word-break: break-all; }
-  .details b { white-space: nowrap; }
-  .demo { border: 2px dashed #d9a441; }
+  :root {
+    --night: #0b1838;       /* hero and footer */
+    --night-2: #142a5c;
+    --ground: #0e1d45;
+    --sheet: #ffffff;
+    --ink: #14203d;
+    --ink-soft: #56617b;
+    --line: #dbe0e8;
+    --gold: #c9a24a;        /* academic accent: seal rim, rules */
+    --gold-soft: #e8c56e;
+    --ledger: #2f45c8;      /* actions and links */
+    --valid: #0f7b5f;
+    --revoked: #a8650a;
+    --missing: #a3262a;
+    --seal: var(--gold);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--ledger); }
+  :focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
+
+  /* ---------- Hero with the moving chain ---------- */
+  .hero { position: relative; color: #fff; }
+  body { background: #0b1838; background-image: radial-gradient(1200px 700px at 85% -10%, #26438f 0%, transparent 60%), radial-gradient(900px 600px at -10% 70%, #1a3070 0%, transparent 60%), linear-gradient(170deg, #142a5c, #0b1838 55%, #091330); min-height: 100vh; }
+  canvas[data-chain-bg] { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; z-index: 0; pointer-events: none; }
+
+  .hero .in { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 18px 20px 150px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+  .brand svg { width: 38px; height: 38px; flex: none; }
+  .brand b { display: block; font: 650 1.05rem/1.15 var(--serif); }
+  .brand small { display: block; font-size: .78rem; color: #aebbe0; letter-spacing: .02em; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; color: #d5ddf3; padding: 6px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.06); backdrop-filter: blur(6px); }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3fd6a2; box-shadow: 0 0 0 0 rgba(63,214,162,.6); animation: beat 2s infinite; }
+  @keyframes beat { 70% { box-shadow: 0 0 0 8px rgba(63,214,162,0); } 100% { box-shadow: 0 0 0 0 rgba(63,214,162,0); } }
+  .hero h1 { margin: 64px 0 10px; font: 650 clamp(2rem, 6vw, 3.4rem)/1.05 var(--serif); letter-spacing: -.01em; max-width: 16ch; }
+  .hero p.sub { margin: 0; max-width: 52ch; color: #c3cce6; font-size: 1.05rem; }
+  .rule { width: 64px; height: 3px; background: var(--gold); border-radius: 2px; margin-top: 22px; }
+
+  main { position: relative; z-index: 2; max-width: 1040px; margin: -110px auto 0; padding: 0 20px 56px;
+         display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+  /* ---------- The sheet: the result, shown like the certificate itself ---------- */
+  .sheet { position: relative; background: var(--sheet); border-radius: 6px; padding: 96px 30px 30px; margin-top: 68px;
+           box-shadow: 0 30px 70px -24px rgba(0,0,0,.65); }
+  .sheet::before { content: ""; position: absolute; inset: 10px; border: 1px solid #e6dcc3; border-radius: 3px; pointer-events: none; }
+  .sheet::after { content: ""; position: absolute; inset: 14px; border: 1px solid #efe8d6; border-radius: 2px; pointer-events: none; }
+  .seal { position: absolute; left: 50%; top: -68px; width: 148px; height: 148px; margin-left: -74px; z-index: 1; color: var(--seal); filter: drop-shadow(0 10px 18px rgba(11,24,56,.25)); }
+  .seal svg { width: 100%; height: 100%; display: block; }
+  .seal .disc { fill: var(--sheet); stroke: currentColor; stroke-width: 3; }
+  .seal .rim { fill: none; stroke: currentColor; stroke-width: 1; opacity: .45; }
+  .seal .ring { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: .55; }
+  .seal text { fill: currentColor; font: 600 9.4px var(--sans); letter-spacing: 2px; }
+  .seal .mark { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .seal .mark-dot { fill: currentColor; }
+
+  .sheet[data-state="valid"]    { --seal: var(--valid); }
+  .sheet[data-state="revoked"]  { --seal: var(--revoked); }
+  .sheet[data-state="missing"]  { --seal: var(--missing); }
+  .sheet[data-state="checking"] .ring { stroke-dasharray: 6 8; animation: spin 1.4s linear infinite; transform-origin: 70px 70px; opacity: 1; }
+  .sheet.stamped .seal { animation: stamp .6s cubic-bezier(.2,.9,.3,1.25) both; }
+  .sheet.stamped .verdict, .sheet.stamped .explain, .sheet.stamped .facts { animation: rise .5s .25s ease-out both; }
+  @keyframes stamp { 0% { transform: scale(1.7) rotate(-16deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .verdict { text-align: center; margin: 0 0 8px; font: 650 clamp(1.7rem, 5vw, 2.25rem)/1.12 var(--serif); color: var(--seal); }
+  .sheet[data-state="idle"] .verdict, .sheet[data-state="checking"] .verdict { color: var(--ink); }
+  .explain { text-align: center; margin: 0 auto; max-width: 44ch; color: var(--ink-soft); }
+
+  .preview { margin: 24px auto 0; }
+  .preview img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 14px 30px -18px rgba(11,24,56,.5); }
+  .preview figcaption { font-size: .82rem; color: var(--ink-soft); margin-top: 8px; text-align: center; }
+
+  dl.facts { margin: 24px 0 0; display: grid; grid-template-columns: max-content 1fr; }
+  dl.facts dt, dl.facts dd { margin: 0; padding: 11px 0; border-top: 1px solid var(--line); }
+  dl.facts dt { color: var(--ink-soft); padding-right: 20px; font-size: .9rem; }
+  dl.facts dd { font-weight: 500; overflow-wrap: anywhere; }
+  dl.facts dd.hash { font: 400 .8rem/1.5 var(--mono); color: var(--ink-soft); }
+  dl.facts dd.subject { font: 650 1.2rem/1.35 var(--serif); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn { appearance: none; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); font: 500 .95rem var(--sans);
+         padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+         transition: transform .15s, box-shadow .15s, background .15s; }
+  .btn:hover { border-color: var(--ledger); color: var(--ledger); }
+  .btn.primary { background: var(--ledger); border-color: var(--ledger); color: #fff; box-shadow: 0 8px 18px -10px rgba(47,69,200,.8); }
+  .btn.primary:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 12px 22px -10px rgba(47,69,200,.9); }
+
+  /* ---------- Side column ---------- */
+  aside { display: grid; gap: 20px; }
+  .panel { background: var(--sheet); border-radius: 16px; padding: 24px; box-shadow: 0 24px 50px -24px rgba(0,0,0,.6); }
+  .panel h2 { font: 650 1.25rem/1.3 var(--serif); margin: 0 0 4px; }
+  .panel p { margin: 0 0 16px; color: var(--ink-soft); font-size: .95rem; }
+  .drop { position: relative; display: block; border: 1.5px dashed #b3bdd0; border-radius: 12px; padding: 24px 16px; text-align: center; cursor: pointer; background: #f6f8fc; transition: border-color .15s, background .15s; }
+  .drop svg { width: 30px; height: 30px; color: var(--ledger); margin-bottom: 6px; }
+  .drop strong { display: block; font-weight: 600; }
+  .drop span { font-size: .86rem; color: var(--ink-soft); }
+  .drop.over, .drop:hover { border-color: var(--ledger); background: #eef1fd; }
+  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .field { display: flex; gap: 8px; margin-top: 14px; }
+  .field input { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; font: 400 .84rem var(--mono); color: var(--ink); background: #fff; }
+  .field input:focus { border-color: var(--ledger); outline: none; box-shadow: 0 0 0 3px rgba(47,69,200,.15); }
+  .field label { position: absolute; left: -9999px; }
+
+  .how ol { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+  .how li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; counter-increment: s; font-size: .93rem; color: var(--ink-soft); }
+  .how li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #f3edde; color: #8a6a1f; font: 650 1rem var(--serif); }
+  .how li b { display: block; color: var(--ink); font-weight: 600; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .trust a, .trust span { font-size: .8rem; padding: 5px 10px; border-radius: 999px; background: #f1f3f8; color: var(--ink-soft); text-decoration: none; }
+  .trust a:hover { color: var(--ledger); }
+
+  /* ---------- Notification ---------- */
+  .toast { position: fixed; left: 50%; top: 16px; transform: translate(-50%, -170%); background: rgba(16,28,60,.92); color: #fff; padding: 12px 18px 12px 14px;
+           border-radius: 16px; font-size: .92rem; display: flex; gap: 12px; align-items: center; width: max-content; max-width: calc(100% - 24px);
+           box-shadow: 0 16px 36px -14px rgba(0,0,0,.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1);
+           transition: transform .45s cubic-bezier(.2,.9,.3,1.15); z-index: 10; }
+  .toast.show { transform: translate(-50%, 0); }
+  .toast i { width: 28px; height: 28px; border-radius: 50%; flex: none; background: var(--tone, var(--valid)); display: grid; place-items: center; }
+  .toast i::after { content: ""; width: 10px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+  .toast[data-kind="warn"] i::after { content: "!"; width: auto; height: auto; border: 0; transform: none; color: #fff; font-weight: 700; }
+  .toast small { display: block; color: #a9b5d6; font-size: .76rem; }
+
+  footer { position: relative; z-index: 1; background: rgba(6,13,34,.7); border-top: 1px solid rgba(255,255,255,.08); color: #9fabcb; font-size: .84rem; }
+  footer .in { max-width: 1040px; margin: 0 auto; padding: 26px 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer a { color: #d5ddf3; }
+
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; }
+    .hero h1 { margin-top: 44px; }
+  }
+  /* Opened from a QR code on a phone: keep the hero short so the answer is on screen */
+  @media (max-width: 860px) {
+    body.qr .hero h1 { font-size: 1.7rem; margin-top: 26px; }
+    body.qr .hero p.sub, body.qr .rule { display: none; }
+    body.qr .hero .in { padding-bottom: 120px; }
+  }
+  @media (max-width: 460px) {
+    .hero .in { padding-bottom: 140px; }
+    .live { display: none; }
+    .sheet { padding: 88px 20px 24px; }
+    dl.facts { grid-template-columns: 1fr; }
+    dl.facts dt { padding-bottom: 0; }
+    dl.facts dd { border-top: 0; padding-top: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
 
-<div class="card">
-  <h1>CertiChain – Verify a certificate</h1>
-  <p class="sub">Check that a certificate from the IKU Computer Club is genuine. No wallet needed.</p>
-  <p class="hint" id="modeNote"></p>
-</div>
+<header class="hero">
+  <canvas data-chain-bg aria-hidden="true"></canvas>
+  <div class="in">
+    <nav class="nav">
+      <a class="brand" href="verify.html" aria-label="CertiChain, IKU Computer Club">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+          <rect x="10" y="15" width="9" height="9" rx="2" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="21" y="15" width="9" height="9" rx="2" fill="#c9a24a"/>
+          <path d="M19 19.5h2" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <span><b>CertiChain</b><small>IKU Computer Club</small></span>
+      </a>
+      <span class="live" id="netNote">Live on Ethereum Sepolia</span>
+    </nav>
+    <h1>Certificate verification</h1>
+    <p class="sub">Every certificate from the IKU Computer Club is recorded on the Ethereum blockchain. Check any of them here in seconds, no account needed.</p>
+    <div class="rule"></div>
+  </div>
+</header>
 
-<!-- 1. Input: hash from the QR link, typed in, or computed from an uploaded file -->
-<div class="card">
-  <h2>Certificate</h2>
-  <label for="hashInput">Certificate hash</label>
-  <input type="text" id="hashInput" placeholder="0x… (filled in automatically when you open the QR link)">
-  <div class="or">— or —</div>
-  <label for="certFile">Upload the certificate (PDF or .json)</label>
-  <input type="file" id="certFile" accept=".pdf,application/pdf,.json,application/json">
-  <p class="hint">The hash is calculated in your browser; the file is not uploaded anywhere.</p>
-  <button id="verifyBtn">Verify</button>
-</div>
+<main>
+  <!-- Result sheet -->
+  <section class="sheet" id="sheet" data-state="idle" aria-live="polite">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 140 140">
+        <defs><path id="ringPath" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
+        <circle class="disc" cx="70" cy="70" r="66"/>
+        <circle class="rim" cx="70" cy="70" r="61"/>
+        <circle class="ring" cx="70" cy="70" r="40"/>
+        <text><textPath href="#ringPath" startOffset="0" textLength="318" lengthAdjust="spacing">CERTICHAIN · CHECKED ON ETHEREUM · </textPath></text>
+        <g id="sealMark"></g>
+      </svg>
+    </div>
+    <h2 class="verdict" id="verdict">Check a certificate</h2>
+    <p class="explain" id="explain">Scan the QR code on the certificate, or upload the PDF. The answer comes straight from the blockchain.</p>
+    <figure class="preview" id="preview" hidden>
+      <img id="previewImg" alt="First page of the uploaded certificate">
+      <figcaption>The certificate you uploaded</figcaption>
+    </figure>
+    <dl class="facts" id="facts" hidden></dl>
+    <div class="actions" id="actions" hidden>
+      <button class="btn primary" id="copyBtn" type="button">Copy check link</button>
+      <a class="btn" id="chainLink" target="_blank" rel="noopener">See the registry on Etherscan</a>
+    </div>
+  </section>
 
-<!-- 2. Result -->
-<div class="card" id="resultCard" hidden>
-  <div id="result" class="result wait"></div>
-</div>
+  <aside>
+    <!-- Input -->
+    <section class="panel" id="inputPanel">
+      <h2 id="inputTitle">Check a certificate</h2>
+      <p>The PDF is read in your browser and never sent anywhere.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="certFile" accept=".pdf,application/pdf,.json,application/json">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+        <strong>Upload the certificate PDF</strong>
+        <span>or drop it here</span>
+      </label>
+      <div class="field">
+        <label for="hashInput">Certificate hash</label>
+        <input type="text" id="hashInput" placeholder="Or paste the hash (0x…)" autocomplete="off" spellcheck="false">
+        <button class="btn primary" id="verifyBtn" type="button">Check</button>
+      </div>
+    </section>
 
-<!-- 3. Demo controls (only while the contract is not deployed yet) -->
-<div class="card demo" id="demoCard" hidden>
-  <h2>Demo mode</h2>
-  <p class="hint">The smart contract is not connected yet. Preview the three results:</p>
-  <button class="small" data-demo="1">✅ Valid</button>
-  <button class="small" data-demo="2">⚠️ Revoked</button>
-  <button class="small" data-demo="0">❌ Not found</button>
-</div>
+    <section class="panel how">
+      <h2>How the check works</h2>
+      <ol>
+        <li><span><b>The certificate is fingerprinted</b>Its data is turned into a unique code. Change one letter and the code changes.</span></li>
+        <li><span><b>The blockchain is asked</b>The club recorded every fingerprint on Ethereum when it issued the certificates.</span></li>
+        <li><span><b>You get the answer</b>Genuine, revoked by the club, or never issued.</span></li>
+      </ol>
+      <div class="trust">
+        <a id="footContract" target="_blank" rel="noopener">Contract verified on Etherscan</a>
+        <span>No names or e-mails on chain</span>
+        <span>No wallet needed</span>
+      </div>
+    </section>
+  </aside>
+</main>
 
+<footer><div class="in"><span>CertiChain · SEN0401 Blockchain project · Istanbul Kültür University</span><a href="issue.html">For organisers</a></div></footer>
+
+<div class="toast" id="toast" role="status"><i></i><span><span id="toastText"></span><small>CertiChain verification</small></span></div>
+
+<script src="assets/chain-bg.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script>
-  /* ---------- Settings: fill in after Malak deploys the contract ---------- */
+  /* ---------- Settings ---------- */
   const CONTRACT_ADDRESS = "0x7B40B303bD39685Ed6f7A236ff7E8F21D5D6B860";
   const RPC_URL = "https://ethereum-sepolia-rpc.publicnode.com";   // public, read-only, free
-  const ISSUER_NAMES ={ "0xd954914175f78a0eb7f146d12f4a00fd942f93ae": "IKU Computer Club" };
+  const ISSUER_NAMES = { "0xd954914175f78a0eb7f146d12f4a00fd942f93ae": "IKU Computer Club" };
   const ABI = ["function verify(bytes32) view returns (uint8 status, address issuer, uint64 issuedAt, uint64 revokedAt)"];
+  const PDFLIB_URL = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+  const PDFJS_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+  const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+  const CONTRACT_PAGE = "https://sepolia.etherscan.io/address/" + CONTRACT_ADDRESS + "#readContract";
 
   const $ = (id) => document.getElementById(id);
-  const DEMO = !CONTRACT_ADDRESS;
-  $("modeNote").textContent = DEMO
-    ? "Demo mode: not connected to the blockchain yet."
-    : "Connected to the CertificateRegistry contract on Sepolia.";
-  $("demoCard").hidden = !DEMO;
+  $("chainLink").href = CONTRACT_PAGE;
+  $("footContract").href = CONTRACT_PAGE;
 
-  /* ---------- Hashing: same rule as the certificate service ----------
+  /* Libraries for PDF upload load only when someone uploads a file,
+     so a QR scan opens fast. */
+  const loaded = {};
+  function loadScript(src) {
+    if (!loaded[src]) loaded[src] = new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = src; s.onload = ok; s.onerror = () => fail(new Error("Could not load " + src));
+      document.head.appendChild(s);
+    });
+    return loaded[src];
+  }
+
+  /* ---------- Hashing: same rule as the certificate service (HASHING.md) ----------
      Canonical JSON (keys sorted, no spaces), then SHA-256, written as 0x + 64 hex. */
   function canonicalJson(v) {
     if (v === null || typeof v !== "object") return JSON.stringify(v);
@@ -127,6 +330,7 @@
     return null;
   }
   async function certFromPdf(bytes) {
+    await loadScript(PDFLIB_URL);
     const { PDFDocument, PDFName, PDFDict } = PDFLib;
     const doc = await PDFDocument.load(bytes, { updateMetadata: false });
     const namesDict = doc.catalog.lookupMaybe(PDFName.of("Names"), PDFDict);
@@ -136,77 +340,130 @@
     return JSON.parse(new TextDecoder().decode(data));
   }
 
-  $("certFile").onchange = async (e) => {
-    const file = e.target.files[0];
+  /* Picture of page 1 of the uploaded PDF, shown on the result sheet. */
+  async function showPreview(bytes) {
+    try {
+      await loadScript(PDFJS_URL);
+      pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      const page = await pdf.getPage(1);
+      const viewport = page.getViewport({ scale: 1.6 });
+      const canvas = document.createElement("canvas");
+      canvas.width = viewport.width; canvas.height = viewport.height;
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+      $("previewImg").src = canvas.toDataURL("image/png");
+      $("preview").hidden = false;
+    } catch (e) { $("preview").hidden = true; }   // the check still works without the picture
+  }
+
+  async function readFile(file) {
     if (!file) return;
     fileCert = null;
     $("hashInput").value = "";
+    $("preview").hidden = true;
     try {
       const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-      const cert = isPdf ? await certFromPdf(new Uint8Array(await file.arrayBuffer()))
-                         : JSON.parse(await file.text());
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      setState("checking", "Reading the certificate…", "Looking for the certificate data inside the file.");
+      const cert = isPdf ? await certFromPdf(bytes.slice()) : JSON.parse(new TextDecoder().decode(bytes));
+      if (isPdf) showPreview(bytes.slice());
       if (!cert || typeof cert !== "object") {
-        show("notfound", "❌ No certificate data in this PDF",
-          "This PDF does not contain CertiChain certificate data. It may be an older certificate or another file. Scan its QR code instead.");
+        setState("missing", "No certificate data in this PDF",
+          "This PDF does not carry CertiChain data. It may be an older certificate or a different file. Scan its QR code instead.");
         return;
       }
       fileCert = cert;
       $("hashInput").value = await sha256Hex(canonicalJson(cert));
       verify();
     } catch {
-      show("notfound", "❌ Not a valid certificate file", "The file could not be read as a CertiChain certificate (PDF or .json).");
+      setState("missing", "This file can't be read", "Upload the PDF certificate you received from the club, or its .json file.");
     }
-  };
-  $("hashInput").addEventListener("input", () => { fileCert = null; });
+  }
+  $("certFile").onchange = (e) => readFile(e.target.files[0]);
+  const drop = $("drop");
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => readFile(e.dataTransfer.files[0]));
+  $("hashInput").addEventListener("input", () => { fileCert = null; $("preview").hidden = true; });
+  $("hashInput").addEventListener("keydown", e => { if (e.key === "Enter") verify(); });
 
-  /* Details printed on the certificate, taken from the verified data, so the
-     verifier can compare them with what the PDF shows. */
-  function certRows() {
+  /* ---------- Showing a result ---------- */
+  const MARKS = {
+    valid:   '<path class="mark" d="M50 71 L64 85 L91 56"/>',
+    revoked: '<path class="mark" d="M70 50 L70 76"/><circle class="mark-dot" cx="70" cy="90" r="4.5"/>',
+    missing: '<path class="mark" d="M55 55 L85 85 M85 55 L55 85"/>',
+    idle:    '<path class="mark" d="M52 70 h36" style="stroke-width:4;opacity:.6"/>',
+    checking:''
+  };
+  function setState(state, title, text, facts = []) {
+    const sheet = $("sheet");
+    sheet.dataset.state = state;
+    $("sealMark").innerHTML = MARKS[state];
+    $("verdict").textContent = title;
+    $("explain").textContent = text;
+    const dl = $("facts");
+    dl.innerHTML = "";
+    facts.forEach(([k, v, cls]) => {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      if (cls) { dt.className = cls; dd.className = cls; }
+      dl.append(dt, dd);
+    });
+    dl.hidden = facts.length === 0;
+    $("actions").hidden = !(state === "valid" || state === "revoked");
+    sheet.classList.remove("stamped");
+    if (state === "valid" || state === "revoked" || state === "missing") {
+      void sheet.offsetWidth;            // restart the stamp animation
+      sheet.classList.add("stamped");
+    }
+    $("inputTitle").textContent = state === "idle" ? "Check a certificate" : "Check another certificate";
+  }
+
+  let toastTimer;
+  function toast(text, tone) {
+    const t = $("toast");
+    t.style.setProperty("--tone", tone);
+    t.dataset.kind = /valid|ledger/.test(tone) ? "ok" : "warn";
+    $("toastText").textContent = text;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 4200);
+  }
+
+  const fmtTime = (s) => new Date(Number(s) * 1000).toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" });
+  const fmtDate = (d) => { const x = new Date(d + "T00:00:00"); return isNaN(x) ? d : x.toLocaleDateString(undefined, { dateStyle: "long" }); };
+  const issuerName = (a) => ISSUER_NAMES[a.toLowerCase()] || a;
+
+  /* Details from the uploaded file, so the verifier can compare them with the printed PDF. */
+  function certFacts() {
     const s = fileCert && fileCert.credentialSubject;
     if (!s) return [];
     const rows = [];
-    if (s.recipientName) rows.push(["Name on certificate", s.recipientName]);
+    if (s.recipientName) rows.push(["Awarded to", s.recipientName, "subject"]);
     if (s.eventTitle) rows.push(["Event", s.eventTitle]);
-    if (s.eventDate) rows.push(["Event date", s.eventDate]);
+    if (s.eventDate) rows.push(["Event date", fmtDate(s.eventDate)]);
     return rows;
   }
 
-  /* ---------- Showing a result ---------- */
-  function show(kind, title, text, rows = []) {
-    $("resultCard").hidden = false;
-    const box = $("result");
-    box.className = "result " + kind;
-    box.innerHTML = "";
-    const big = document.createElement("div"); big.className = "big"; big.textContent = title;
-    const p = document.createElement("div"); p.textContent = text;
-    box.append(big, p);
-    if (rows.length) {
-      const d = document.createElement("div"); d.className = "details";
-      rows.forEach(([k, v]) => {
-        const row = document.createElement("div");
-        const a = document.createElement("b"); a.textContent = k;
-        const b = document.createElement("span"); b.textContent = v;
-        row.append(a, b); d.appendChild(row);
-      });
-      box.appendChild(d);
-    }
-  }
-  const fmtTime = (s) => new Date(Number(s) * 1000).toLocaleString();
-  const issuerName = (a) => ISSUER_NAMES[a.toLowerCase()] || a;
-
-  function showStatus(status, issuer, issuedAt, revokedAt, hash) {
+  function showStatus(status, issuer, issuedAt, revokedAt, hash, seconds) {
+    const took = seconds != null ? ` in ${seconds.toFixed(1)} s` : "";
     if (status === 1) {
-      show("valid", "✅ Valid",
-        fileCert ? "This certificate was issued and has not been revoked. Check that the name, event and date below match the ones printed on it."
-                 : "This certificate was issued and has not been revoked.",
-        [...certRows(), ["Issued by", issuerName(issuer)], ["Issued on", fmtTime(issuedAt)], ["Hash", hash]]);
+      setState("valid", "Genuine certificate",
+        fileCert ? "Issued by the club and never revoked. Check that the name, event and date below match the printed certificate."
+                 : "This certificate was issued by the club and has not been revoked.",
+        [...certFacts(), ["Issued by", issuerName(issuer)], ["Recorded on", fmtTime(issuedAt)], ["Fingerprint", hash, "hash"]]);
+      toast("Confirmed on the Ethereum blockchain" + took, "var(--valid)");
     } else if (status === 2) {
-      show("revoked", "⚠️ Revoked", "This certificate was issued but later revoked by the club.",
-        [...certRows(), ["Issued by", issuerName(issuer)], ["Issued on", fmtTime(issuedAt)], ["Revoked on", fmtTime(revokedAt)], ["Hash", hash]]);
+      setState("revoked", "Revoked by the club",
+        "This certificate was issued, then withdrawn by the club. It is no longer valid.",
+        [...certFacts(), ["Issued by", issuerName(issuer)], ["Recorded on", fmtTime(issuedAt)], ["Revoked on", fmtTime(revokedAt)], ["Fingerprint", hash, "hash"]]);
+      toast("Revocation found on the Ethereum blockchain" + took, "var(--revoked)");
     } else {
-      show("notfound", "❌ Not found",
-        fileCert ? "This file does not match any issued certificate. It may have been edited after it was issued."
-                 : "No certificate with this hash was issued. The file may have been edited.", [["Hash", hash]]);
+      setState("missing", "No matching certificate",
+        fileCert ? "This file does not match any certificate the club issued. It may have been edited after it was issued."
+                 : "The club never issued a certificate with this fingerprint. The certificate may have been edited.",
+        [["Fingerprint", hash, "hash"]]);
+      toast("Nothing recorded for this certificate" + took, "var(--missing)");
     }
   }
 
@@ -214,35 +471,33 @@
   async function verify() {
     const hash = $("hashInput").value.trim();
     if (!isHash(hash)) {
-      show("notfound", "❌ Invalid input", "Enter a certificate hash (0x followed by 64 hex characters) or upload the certificate file.");
+      setState("missing", "That isn't a certificate hash", "A hash starts with 0x followed by 64 characters. Upload the PDF instead if you have it.");
       return;
     }
-    if (DEMO) {
-      show("wait", "Demo mode", "Use the demo buttons below to preview the results.", [["Hash", hash]]);
-      return;
-    }
-    show("wait", "Checking…", "Reading the blockchain.");
+    setState("checking", "Checking…", "Reading the certificate registry on the Ethereum blockchain.");
+    const t0 = performance.now();
     try {
-      const provider = new ethers.JsonRpcProvider(RPC_URL);
+      const provider = new ethers.JsonRpcProvider(RPC_URL, 11155111, { staticNetwork: true });
       const registry = new ethers.Contract(CONTRACT_ADDRESS, ABI, provider);
       const [status, issuer, issuedAt, revokedAt] = await registry.verify(hash);
-      showStatus(Number(status), issuer, issuedAt, revokedAt, hash);
+      showStatus(Number(status), issuer, issuedAt, revokedAt, hash, (performance.now() - t0) / 1000);
+      if (!fileCert) history.replaceState(null, "", "?hash=" + hash);
     } catch (e) {
-      show("notfound", "Could not check", "The blockchain could not be reached. Try again in a moment.");
+      setState("missing", "The blockchain can't be reached", "Check your internet connection and try again in a moment.");
     }
   }
   $("verifyBtn").onclick = verify;
 
-  /* demo buttons */
-  document.querySelectorAll("[data-demo]").forEach(b => b.onclick = () => {
-    const now = Math.floor(Date.now() / 1000);
-    const h = isHash($("hashInput").value.trim()) ? $("hashInput").value.trim() : "0x" + "ab".repeat(32);
-    showStatus(Number(b.dataset.demo), "0xD9549…f93AE (IKU Computer Club)", now - 86400 * 3, now - 3600, h);
-  });
+  $("copyBtn").onclick = async () => {
+    const link = location.origin + location.pathname + "?hash=" + $("hashInput").value.trim();
+    try { await navigator.clipboard.writeText(link); toast("Check link copied", "var(--ledger)"); }
+    catch { prompt("Copy this link:", link); }
+  };
 
   /* QR link: verify.html?hash=0x… opens and checks automatically */
+  setState("idle", "Check a certificate", "Scan the QR code on the certificate, or upload the PDF. The answer comes straight from the blockchain.");
   const fromUrl = new URLSearchParams(location.search).get("hash");
-  if (fromUrl) { $("hashInput").value = fromUrl; verify(); }
+  if (fromUrl) { document.body.classList.add("qr"); $("hashInput").value = fromUrl; verify(); }
 </script>
 </body>
 </html>
