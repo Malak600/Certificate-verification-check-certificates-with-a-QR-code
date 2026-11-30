@@ -27,7 +27,7 @@ The page reads the contract through a free public RPC (`RPC_URL`), so it needs n
 ## Issue and revoke certificates (`issue.html`)
 
 1. Start the certificate service (see [`service/README.md`](../service/README.md)): `cd service`, `npm install`, `npm start`. It must show `listening on http://localhost:3001`.
-2. Open `web/issue.html` with VS Code **Live Server**.
+2. Open **http://localhost:3001/issue.html** in Chrome (the service serves the page). Do not double-click the file: MetaMask does not run on `file://` pages.
 3. **Connect MetaMask** on **Sepolia**, with a wallet that has the issuer role (`ISSUER_ROLE`).
 4. **1. Event details:** title, date and club name.
 5. **2. Attendance list:** upload a CSV with the columns `name,email`. Rows with a problem (missing name, invalid e-mail) are marked and are not issued; fix them in the file and upload again. An empty file is rejected.

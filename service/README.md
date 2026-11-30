@@ -52,7 +52,7 @@ curl http://localhost:3001/api/health
 
 ### Step 5: Connect with Frontend (`web/issue.html`)
 1. Keep the API server running in your terminal (`npm start`).
-2. Open `web/issue.html` in your browser (or serve it with Live Server).
+2. Open **http://localhost:3001/issue.html** in Chrome. The service serves the web pages too, so MetaMask can connect (it does not run on pages opened as a file).
 3. Connect your **MetaMask** wallet (Sepolia testnet) — the issuer wallet address is detected automatically.
 4. Fill in the event info (**Title**, **Date**, **Club Name**).
 5. Upload an attendance CSV (for example: `tests/fixtures/sample-attendance-30.csv`).

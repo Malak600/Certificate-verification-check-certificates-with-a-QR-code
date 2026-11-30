@@ -36,7 +36,7 @@ CertiChain lets the IKU Computer Club issue an entire workshop's certificates (u
    Confirm you see: `CertiChain Certificate Service API listening on http://localhost:3001`. Keep this terminal window open while issuing.
 
 2. **Open the Issuer Dashboard (`web/issue.html`)**
-   Open `web/issue.html` using a local web server (for example, right-click `web/issue.html` in VS Code and select **Open with Live Server**). *(Opening via a local server is required so MetaMask can connect to the page.)*
+   With the service running, open **http://localhost:3001/issue.html** in Chrome. *(The service serves the page. Opening the file by double-clicking does not work, because MetaMask does not run on `file://` pages; the page then shows this link.)*
 
 3. **Connect Your Authorised MetaMask Wallet**
    - Click **Connect MetaMask** in the top-right corner.
