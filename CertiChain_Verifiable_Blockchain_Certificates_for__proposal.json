@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-30T15:55:12.847Z",
+ "saved": "2026-11-30T16:11:30.894Z",
  "proposal": {
   "course": "SEN0401",
   "semester": "2026-2027 Fall",
@@ -795,6 +795,20 @@
     "ref": "",
     "prev": "944a96f151318df13ffae04ccf2484096e06d03c2c3af6f14e259fca0e7ae594",
     "hash": "fd5a1718698fd763c4c95b07445869c4b22047117dfbbe7e0445059b30ccbe5a"
+   },
+   {
+    "seq": 48,
+    "ts": "2026-11-30T16:11:27.003Z",
+    "member": "Malak Alfakavi",
+    "process": "P05",
+    "story": "S6",
+    "hours": 0.5,
+    "description": "Asked for a professional redesign of the verify and issue pages for the final demo, reviewed three demo versions (screenshots and phone GIF) and requested the changes: animated chain background, university-style look, navy background on the whole page. Approved and merged PR #30 and reviewed Raghd's work log PR #33.",
+    "evidence": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/30",
+    "kind": "work",
+    "ref": "",
+    "prev": "fd5a1718698fd763c4c95b07445869c4b22047117dfbbe7e0445059b30ccbe5a",
+    "hash": "24990228d74812519fdd1906bcc34dcaea0b6a2e8126369c2a184de7c7aeeed1"
    }
   ],
   "repo": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
