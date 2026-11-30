@@ -78,3 +78,26 @@ test('API Server - rejects POST /api/issue when CSV is missing', async (t) => {
   const data = await res.json();
   assert.ok(data.error.includes('Missing CSV'));
 });
+
+test('API Server - serves the web pages so MetaMask works (no file:// page)', async (t) => {
+  const server = createServer();
+  await new Promise(resolve => server.listen(0, resolve));
+  const port = server.address().port;
+  t.after(() => server.close());
+
+  const root = await fetch(`http://localhost:${port}/`, { redirect: 'manual' });
+  assert.equal(root.status, 302);
+  assert.equal(root.headers.get('location'), '/issue.html');
+
+  for (const page of ['/issue.html', '/verify.html', '/assets/chain-bg.js']) {
+    const res = await fetch(`http://localhost:${port}${page}`);
+    assert.equal(res.status, 200, page);
+    assert.match(res.headers.get('content-type'), page.endsWith('.js') ? /javascript/ : /text\/html/);
+  }
+
+  // Nothing outside the web folder, and no unknown file types
+  for (const bad of ['/../service/package.json', '/%2e%2e/service/package.json', '/README.md']) {
+    const res = await fetch(`http://localhost:${port}${bad}`);
+    assert.equal(res.status, 404, bad);
+  }
+});

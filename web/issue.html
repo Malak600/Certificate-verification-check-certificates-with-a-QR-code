@@ -119,6 +119,10 @@
   .row { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
   .row > div { flex: 1; min-width: 240px; }
 
+  .filenote { background: #fff7e6; border: 1px solid #f0d49a; color: #6b4a07; border-radius: 14px; padding: 16px 20px; margin-bottom: 22px; font-size: .95rem; }
+  .filenote[hidden] { display: none; }
+  .filenote strong { display: block; color: var(--ink); margin-bottom: 2px; }
+  .filenote a { font-weight: 600; overflow-wrap: anywhere; }
   footer { position: relative; z-index: 1; background: rgba(6,13,34,.7); border-top: 1px solid rgba(255,255,255,.08); color: #9fabcb; font-size: .84rem; }
   footer .in { max-width: 920px; margin: 0 auto; padding: 26px 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
   footer a { color: #d5ddf3; }
@@ -160,6 +164,11 @@
 </header>
 
 <main>
+  <div class="filenote" id="fileNote" hidden role="alert">
+    <strong>Open this page from the certificate service to use MetaMask.</strong>
+    MetaMask does not work on pages opened as a file. Start the service (<code>npm start</code> in the <code>service</code> folder), then open
+    <a href="http://localhost:3001/issue.html">http://localhost:3001/issue.html</a>
+  </div>
   <!-- 1. Event details -->
   <section class="step" id="step1">
     <div class="num"><span>1</span></div>
@@ -255,7 +264,9 @@
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
   const SEPOLIA_CHAIN_ID = "0xaa36a7";
-  const SERVICE_URL = "http://localhost:3001";
+  // Same address as the page when the service serves it (http://localhost:3001/issue.html)
+  const SERVICE_URL = location.port === "3001" ? location.origin : "http://localhost:3001";
+  const OPEN_FROM_SERVICE = "http://localhost:3001/issue.html";
   const $ = (id) => document.getElementById(id);
 
   let wallet = null;         // connected MetaMask address
@@ -265,7 +276,11 @@
 
   /* ---------- Wallet ---------- */
   async function connect() {
-    if (!window.ethereum) { $("walletInfo").textContent = "MetaMask is not installed."; return; }
+    if (!window.ethereum) {
+      if (location.protocol === "file:") { showFileNote(); return; }
+      $("walletInfo").textContent = "MetaMask is not installed.";
+      return;
+    }
     try {
       const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
       const chainId = await window.ethereum.request({ method: "eth_chainId" });
@@ -280,6 +295,16 @@
     updateIssueButton();
   }
   $("connectBtn").onclick = connect;
+
+  /* Opened by double-clicking the file: MetaMask does not run on file:// pages.
+     Point the organiser to the same page served by the certificate service. */
+  function showFileNote() {
+    const note = $("fileNote");
+    note.hidden = false;
+    note.querySelector("a").href = OPEN_FROM_SERVICE;
+    note.querySelector("a").textContent = OPEN_FROM_SERVICE;
+  }
+  if (location.protocol === "file:") window.addEventListener("load", () => { if (!window.ethereum) showFileNote(); });
 
   /* ---------- CSV ---------- */
   function parseCsv(text) {
