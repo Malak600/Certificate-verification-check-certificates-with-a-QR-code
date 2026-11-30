@@ -35,7 +35,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 
 ### Work log
 
-46 entries; chain intact; head fingerprint 944a96f151318df13ffae04ccf2484096e06d03c2c3af6f14e259fca0e7ae594.
+47 entries; chain intact; head fingerprint fd5a1718698fd763c4c95b07445869c4b22047117dfbbe7e0445059b30ccbe5a.
 
 | No. | Time (UTC) | Member | Process | Hours | What | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -85,6 +85,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 | 44 | 2026-11-29 21:29 | Malak Alfakavi | Verification | 0.25 | Team lead correction on the instructor's advice: GitHub shows no approving review on PR #9, only the merge; entry 35 should not be counted. |  |
 | 45 | 2026-11-29 21:32 | Malak Alfakavi | Verification | 1 | On 29 Nov reviewed PR #25-#27 and checked the work log against GitHub with AI assistance, and protected the main branch so every change needs a reviewed pull request. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/26 |
 | 46 | 2026-11-29 21:44 | Malak Alfakavi | Implementation | 0.25 | Entry 41 was the first try of the correction for entry 33 and was saved with the wrong kind by mistake; entry 42 replaces it, so entry 41 should not be counted. |  |
+| 47 | 2026-11-30 15:55 | Raghd Alfakavi | Verification | 1 | Dry run of the full flow on my laptop: issued 2 certificates on Sepolia with the new issue page, scanned the QR on my phone (Genuine, 0.4 s) and checked the PDF upload on the verify page. Found that Connect MetaMask fails when issue.html is opened as a file; reported it, then tested and approved the fixes (PR #31, #32) and the new design (PR #30). | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/31 |
 
 ## 1. Mission
 
