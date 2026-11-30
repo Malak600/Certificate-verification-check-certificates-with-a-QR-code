@@ -304,7 +304,16 @@
     note.querySelector("a").href = OPEN_FROM_SERVICE;
     note.querySelector("a").textContent = OPEN_FROM_SERVICE;
   }
-  if (location.protocol === "file:") window.addEventListener("load", () => { if (!window.ethereum) showFileNote(); });
+  /* Double-clicked file: if the service is running, move to the same page served by it,
+     where MetaMask works. If the service is not running, explain what to do. */
+  if (location.protocol === "file:") window.addEventListener("load", async () => {
+    if (window.ethereum) return;
+    try {
+      const res = await fetch(SERVICE_URL + "/api/health", { cache: "no-store" });
+      if (res.ok) { location.replace(OPEN_FROM_SERVICE); return; }
+    } catch (e) { /* service not running */ }
+    showFileNote();
+  });
 
   /* ---------- CSV ---------- */
   function parseCsv(text) {
