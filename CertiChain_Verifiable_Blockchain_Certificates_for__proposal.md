@@ -35,7 +35,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 
 ### Work log
 
-48 entries; chain intact; head fingerprint 24990228d74812519fdd1906bcc34dcaea0b6a2e8126369c2a184de7c7aeeed1.
+49 entries; chain intact; head fingerprint c9696079770623d389bc622f250ab1b41b85f931dfa13b85ab6d73694c2708d2.
 
 | No. | Time (UTC) | Member | Process | Hours | What | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -87,6 +87,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 | 46 | 2026-11-29 21:44 | Malak Alfakavi | Implementation | 0.25 | Entry 41 was the first try of the correction for entry 33 and was saved with the wrong kind by mistake; entry 42 replaces it, so entry 41 should not be counted. |  |
 | 47 | 2026-11-30 15:55 | Raghd Alfakavi | Verification | 1 | Dry run of the full flow on my laptop: issued 2 certificates on Sepolia with the new issue page, scanned the QR on my phone (Genuine, 0.4 s) and checked the PDF upload on the verify page. Found that Connect MetaMask fails when issue.html is opened as a file; reported it, then tested and approved the fixes (PR #31, #32) and the new design (PR #30). | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/31 |
 | 48 | 2026-11-30 16:11 | Malak Alfakavi | Design definition | 0.5 | Asked for a professional redesign of the verify and issue pages for the final demo, reviewed three demo versions (screenshots and phone GIF) and requested the changes: animated chain background, university-style look, navy background on the whole page. Approved and merged PR #30 and reviewed Raghd's work log PR #33. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/30 |
+| 49 | 2026-12-04 07:55 | Raghd Alfakavi | Verification | 3.5 | Executed end-to-end Sepolia dry run ahead of Dec 7 workshop: verified batch issuance, mobile QR scan, tampered PDF rejection, on-chain revocation, and authored QA verification report with screenshots. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/35 |
 
 ## 1. Mission
 
