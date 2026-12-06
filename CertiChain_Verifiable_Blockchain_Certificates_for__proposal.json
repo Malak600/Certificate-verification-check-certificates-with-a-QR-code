@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-06T18:49:50.705Z",
+ "saved": "2026-12-06T22:16:27.812Z",
  "proposal": {
   "course": "SEN0401",
   "semester": "2026-2027 Fall",
@@ -837,6 +837,20 @@
     "ref": "37",
     "prev": "c9696079770623d389bc622f250ab1b41b85f931dfa13b85ab6d73694c2708d2",
     "hash": "58d660c6de2ce57ee97391362ec096ab4520dac9b99676b60db67bb8abe390ae"
+   },
+   {
+    "seq": 51,
+    "ts": "2026-12-06T22:16:24.352Z",
+    "member": "Ujala Ali Qureshi",
+    "process": "P11",
+    "story": "S6",
+    "hours": 0.75,
+    "description": "Designed and configured the anonymous 7-question workshop feedback form for the IKU Computer Club trial (Objective O1 speed and usability), generated and tested the QR code on mobile, wrote docs/reports/workshop-feedback-form.md and opened PR #40. Logged by the team lead at Ujala's request.",
+    "evidence": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/40",
+    "kind": "work",
+    "ref": "",
+    "prev": "58d660c6de2ce57ee97391362ec096ab4520dac9b99676b60db67bb8abe390ae",
+    "hash": "f433f9993fdace6b0bf9b958d7109f48316279a81b95066d2ecf05ba14735913"
    }
   ],
   "repo": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
