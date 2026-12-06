@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 800" width="1260" height="800" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#14203d" stroke-width="1.5"/></marker></defs>
+<rect width="1260" height="800" fill="#ffffff"/>
+<text x="630.0" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#14203d">CertiChain: use case diagram</text>
+<rect x="240" y="60" width="720" height="715" rx="10" fill="#f6f8fc" stroke="#0b1838" stroke-width="2"/>
+<text x="600" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b1838">CertiChain system</text>
+<ellipse cx="385" cy="140" rx="135" ry="32" fill="#ffffff" stroke="#2f45c8" stroke-width="2"/>
+<text x="385" y="137" text-anchor="middle" font-size="14.5" fill="#14203d">Issue certificates</text><text x="385" y="155" text-anchor="middle" font-size="14.5" fill="#14203d">for an event</text>
+<ellipse cx="385" cy="240" rx="135" ry="32" fill="#ffffff" stroke="#2f45c8" stroke-width="2"/>
+<text x="385" y="245" text-anchor="middle" font-size="14.5" fill="#14203d">Revoke a certificate</text>
+<ellipse cx="385" cy="340" rx="135" ry="32" fill="#ffffff" stroke="#2f45c8" stroke-width="2"/>
+<text x="385" y="337" text-anchor="middle" font-size="14.5" fill="#14203d">Grant or remove</text><text x="385" y="355" text-anchor="middle" font-size="14.5" fill="#14203d">issuer role</text>
+<ellipse cx="385" cy="450" rx="135" ry="32" fill="#ffffff" stroke="#2f45c8" stroke-width="2"/>
+<text x="385" y="447" text-anchor="middle" font-size="14.5" fill="#14203d">Download certificate</text><text x="385" y="465" text-anchor="middle" font-size="14.5" fill="#14203d">PDF with QR code</text>
+<ellipse cx="385" cy="540" rx="135" ry="32" fill="#ffffff" stroke="#2f45c8" stroke-width="2"/>
+<text x="385" y="545" text-anchor="middle" font-size="14.5" fill="#14203d">Share the check link</text>
+<ellipse cx="385" cy="640" rx="135" ry="32" fill="#ffffff" stroke="#2f45c8" stroke-width="2"/>
+<text x="385" y="637" text-anchor="middle" font-size="14.5" fill="#14203d">Verify by scanning</text><text x="385" y="655" text-anchor="middle" font-size="14.5" fill="#14203d">the QR code</text>
+<ellipse cx="385" cy="730" rx="135" ry="30" fill="#ffffff" stroke="#2f45c8" stroke-width="2"/>
+<text x="385" y="727" text-anchor="middle" font-size="14.5" fill="#14203d">Verify by uploading</text><text x="385" y="745" text-anchor="middle" font-size="14.5" fill="#14203d">the PDF</text>
+<ellipse cx="775" cy="125" rx="135" ry="32" fill="#ffffff" stroke="#2f45c8" stroke-width="2"/>
+<text x="775" y="130" text-anchor="middle" font-size="14.5" fill="#14203d">Upload attendance CSV</text>
+<ellipse cx="775" cy="225" rx="135" ry="32" fill="#f3edde" stroke="#c9a24a" stroke-width="2"/>
+<text x="775" y="222" text-anchor="middle" font-size="14.5" fill="#14203d">Record hashes</text><text x="775" y="240" text-anchor="middle" font-size="14.5" fill="#14203d">on the blockchain</text>
+<ellipse cx="775" cy="600" rx="135" ry="32" fill="#f3edde" stroke="#c9a24a" stroke-width="2"/>
+<text x="775" y="597" text-anchor="middle" font-size="14.5" fill="#14203d">Check status</text><text x="775" y="615" text-anchor="middle" font-size="14.5" fill="#14203d">on the blockchain</text>
+<line x1="515.4" y1="131.7" x2="640.0" y2="125.0" stroke="#14203d" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<rect x="543.699993274512" y="113.35889527835968" width="68" height="18" rx="4" fill="#ffffff"/><text x="577.699993274512" y="127.35889527835968" text-anchor="middle" font-size="12.5" fill="#56617b">«include»</text>
+<line x1="515.4" y1="148.3" x2="642.1" y2="219.4" stroke="#14203d" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<rect x="544.725469946188" y="180.86273387896944" width="68" height="18" rx="4" fill="#ffffff"/><text x="578.725469946188" y="194.86273387896944" text-anchor="middle" font-size="12.5" fill="#56617b">«include»</text>
+<line x1="501.9" y1="256.0" x2="664.4" y2="581.6" stroke="#14203d" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<rect x="579.1639517659427" y="367.82277701838325" width="68" height="18" rx="4" fill="#ffffff"/><text x="613.1639517659427" y="381.82277701838325" text-anchor="middle" font-size="12.5" fill="#56617b">«include»</text>
+<line x1="519.5" y1="637.2" x2="640.5" y2="602.8" stroke="#14203d" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<rect x="546.0" y="599.0" width="68" height="18" rx="4" fill="#ffffff"/><text x="580.0" y="613.0" text-anchor="middle" font-size="12.5" fill="#56617b">«include»</text>
+<line x1="511.9" y1="719.7" x2="648.1" y2="610.9" stroke="#14203d" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<rect x="546.0" y="664.3420201433257" width="68" height="18" rx="4" fill="#ffffff"/><text x="580.0" y="678.3420201433257" text-anchor="middle" font-size="12.5" fill="#56617b">«include»</text>
+<g stroke="#14203d" stroke-width="2.2" fill="none"><circle cx="105" cy="137" r="13"/><line x1="105" y1="150" x2="105" y2="183"/><line x1="85" y1="163" x2="125" y2="163"/><line x1="105" y1="183" x2="89" y2="209"/><line x1="105" y1="183" x2="121" y2="209"/></g>
+<text x="105" y="231" text-anchor="middle" font-size="15" font-weight="bold" fill="#14203d">Event organiser</text>
+<text x="105" y="249" text-anchor="middle" font-size="12" fill="#56617b">club wallet · ISSUER_ROLE</text>
+<g stroke="#14203d" stroke-width="2.2" fill="none"><circle cx="105" cy="292" r="13"/><line x1="105" y1="305" x2="105" y2="338"/><line x1="85" y1="318" x2="125" y2="318"/><line x1="105" y1="338" x2="89" y2="364"/><line x1="105" y1="338" x2="121" y2="364"/></g>
+<text x="105" y="386" text-anchor="middle" font-size="15" font-weight="bold" fill="#14203d">Contract owner</text>
+<text x="105" y="404" text-anchor="middle" font-size="12" fill="#56617b">DEFAULT_ADMIN_ROLE</text>
+<g stroke="#14203d" stroke-width="2.2" fill="none"><circle cx="105" cy="442" r="13"/><line x1="105" y1="455" x2="105" y2="488"/><line x1="85" y1="468" x2="125" y2="468"/><line x1="105" y1="488" x2="89" y2="514"/><line x1="105" y1="488" x2="121" y2="514"/></g>
+<text x="105" y="536" text-anchor="middle" font-size="15" font-weight="bold" fill="#14203d">Certificate holder</text>
+<text x="105" y="554" text-anchor="middle" font-size="12" fill="#56617b">event attendee</text>
+<g stroke="#14203d" stroke-width="2.2" fill="none"><circle cx="105" cy="632" r="13"/><line x1="105" y1="645" x2="105" y2="678"/><line x1="85" y1="658" x2="125" y2="658"/><line x1="105" y1="678" x2="89" y2="704"/><line x1="105" y1="678" x2="121" y2="704"/></g>
+<text x="105" y="726" text-anchor="middle" font-size="15" font-weight="bold" fill="#14203d">Verifier</text>
+<text x="105" y="744" text-anchor="middle" font-size="12" fill="#56617b">employer, teacher, anyone</text>
+<line x1="129.0" y1="160.0" x2="250.0" y2="140.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="129.0" y1="165.0" x2="250.0" y2="240.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="129.0" y1="318.0" x2="250.0" y2="340.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="129.0" y1="468.0" x2="250.0" y2="450.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="129.0" y1="472.0" x2="250.0" y2="540.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="129.0" y1="658.0" x2="250.0" y2="640.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="129.0" y1="662.0" x2="250.0" y2="730.0" stroke="#14203d" stroke-width="1.6"  />
+<g><rect x="1030" y="345" width="160" height="110" rx="10" fill="#f3edde" stroke="#c9a24a" stroke-width="2.2"/>
+<text x="1110" y="372" text-anchor="middle" font-size="12.5" fill="#56617b">«system»</text>
+<text x="1110" y="394" text-anchor="middle" font-size="15" font-weight="bold" fill="#14203d">Ethereum Sepolia</text>
+<text x="1110" y="414" text-anchor="middle" font-size="13" fill="#14203d">CertificateRegistry</text>
+<text x="1110" y="434" text-anchor="middle" font-size="11" fill="#56617b">0x7B40…B860</text></g>
+<line x1="910.0" y1="225.0" x2="1030.0" y2="360.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="910.0" y1="600.0" x2="1030.0" y2="440.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="520.0" y1="240.0" x2="1030.0" y2="385.0" stroke="#14203d" stroke-width="1.6"  />
+<line x1="520.0" y1="340.0" x2="1030.0" y2="405.0" stroke="#14203d" stroke-width="1.6"  />
+<text x="1240" y="788" text-anchor="end" font-size="11" fill="#8a93a8">SEN0401 · IKU Computer Club · Istanbul Kültür University</text>
+</svg>

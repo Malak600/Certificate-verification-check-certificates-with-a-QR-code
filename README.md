@@ -56,6 +56,12 @@ flowchart LR
 
 ---
 
+### Use cases
+
+![CertiChain use case diagram](docs/diagrams/use-case-diagram.svg)
+
+Actors, use cases and how they map to the user stories: [docs/use-cases.md](docs/use-cases.md).
+
 ## Why Blockchain?
 
 A normal database run by the club could be edited, or disappear when the board changes. The on-chain record is **append-only, timestamped and publicly readable**, so a verifier doesn't have to trust the club or us. Revoking a certificate is public too.
