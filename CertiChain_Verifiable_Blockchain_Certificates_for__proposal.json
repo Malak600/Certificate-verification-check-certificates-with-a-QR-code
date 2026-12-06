@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-04T07:55:45.387Z",
+ "saved": "2026-12-06T18:49:50.705Z",
  "proposal": {
   "course": "SEN0401",
   "semester": "2026-2027 Fall",
@@ -823,6 +823,20 @@
     "ref": "",
     "prev": "24990228d74812519fdd1906bcc34dcaea0b6a2e8126369c2a184de7c7aeeed1",
     "hash": "c9696079770623d389bc622f250ab1b41b85f931dfa13b85ab6d73694c2708d2"
+   },
+   {
+    "seq": 50,
+    "ts": "2026-12-06T18:49:44.185Z",
+    "member": "Malak Alfakavi",
+    "process": "P09",
+    "story": "",
+    "hours": 0.25,
+    "description": "Team lead correction, following the instructor's rule to log only real hours: in PR #12 the batch issuance test file was deleted 15 minutes after upload and is not in the project, and GitHub shows no review by this member on PR #11; only the report and 56 test lines remain, so 1.5 of the 3.5 hours in entry 37 are supported and 2 hours should not be counted.",
+    "evidence": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/12/commits",
+    "kind": "correction",
+    "ref": "37",
+    "prev": "c9696079770623d389bc622f250ab1b41b85f931dfa13b85ab6d73694c2708d2",
+    "hash": "58d660c6de2ce57ee97391362ec096ab4520dac9b99676b60db67bb8abe390ae"
    }
   ],
   "repo": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
