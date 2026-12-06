@@ -35,7 +35,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 
 ### Work log
 
-50 entries; chain intact; head fingerprint 58d660c6de2ce57ee97391362ec096ab4520dac9b99676b60db67bb8abe390ae.
+51 entries; chain intact; head fingerprint f433f9993fdace6b0bf9b958d7109f48316279a81b95066d2ecf05ba14735913.
 
 | No. | Time (UTC) | Member | Process | Hours | What | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -89,6 +89,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 | 48 | 2026-11-30 16:11 | Malak Alfakavi | Design definition | 0.5 | Asked for a professional redesign of the verify and issue pages for the final demo, reviewed three demo versions (screenshots and phone GIF) and requested the changes: animated chain background, university-style look, navy background on the whole page. Approved and merged PR #30 and reviewed Raghd's work log PR #33. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/30 |
 | 49 | 2026-12-04 07:55 | Raghd Alfakavi | Verification | 3.5 | Executed end-to-end Sepolia dry run ahead of Dec 7 workshop: verified batch issuance, mobile QR scan, tampered PDF rejection, on-chain revocation, and authored QA verification report with screenshots. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/35 |
 | 50 | 2026-12-06 18:49 | Malak Alfakavi | Verification | 0.25 | Team lead correction, following the instructor's rule to log only real hours: in PR #12 the batch issuance test file was deleted 15 minutes after upload and is not in the project, and GitHub shows no review by this member on PR #11; only the report and 56 test lines remain, so 1.5 of the 3.5 hours in entry 37 are supported and 2 hours should not be counted. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/12/commits |
+| 51 | 2026-12-06 22:16 | Ujala Ali Qureshi | Validation | 0.75 | Designed and configured the anonymous 7-question workshop feedback form for the IKU Computer Club trial (Objective O1 speed and usability), generated and tested the QR code on mobile, wrote docs/reports/workshop-feedback-form.md and opened PR #40. Logged by the team lead at Ujala's request. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/40 |
 
 ## 1. Mission
 
