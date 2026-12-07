@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-06T22:16:27.812Z",
+ "saved": "2026-12-07T18:43:49.662Z",
  "proposal": {
   "course": "SEN0401",
   "semester": "2026-2027 Fall",
@@ -851,6 +851,20 @@
     "ref": "",
     "prev": "58d660c6de2ce57ee97391362ec096ab4520dac9b99676b60db67bb8abe390ae",
     "hash": "f433f9993fdace6b0bf9b958d7109f48316279a81b95066d2ecf05ba14735913"
+   },
+   {
+    "seq": 52,
+    "ts": "2026-12-07T18:41:58.971Z",
+    "member": "Raghd Alfakavi",
+    "process": "P11",
+    "story": "S6",
+    "hours": 2.5,
+    "description": "Ran the live pilot at the IKU Computer Club workshop with the event coordinator and three student verifiers: issued a 12-certificate batch on Sepolia from issue.html in one transaction (tx 0x18ef0c351fdc147af295fe1b8203ac12131883af32509c4806cc2360faa18c27), measured O3 = 47 s from CSV upload to ZIP and O1 = 0.14 s verifying on 5G mobile data with Wi-Fi off, collected feedback through the workshop form, and wrote docs/reports/pilot-2026-12-07.md with phone screenshots (PR #43).",
+    "evidence": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/43",
+    "kind": "work",
+    "ref": "",
+    "prev": "f433f9993fdace6b0bf9b958d7109f48316279a81b95066d2ecf05ba14735913",
+    "hash": "4d6e9aa56c59e0f6228d6a08ab3c840afc9526fd4dfc4073a47334dd9446778b"
    }
   ],
   "repo": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
