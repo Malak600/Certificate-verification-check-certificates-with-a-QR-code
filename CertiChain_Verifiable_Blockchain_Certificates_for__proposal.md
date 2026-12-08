@@ -35,7 +35,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 
 ### Work log
 
-52 entries; chain intact; head fingerprint 4d6e9aa56c59e0f6228d6a08ab3c840afc9526fd4dfc4073a47334dd9446778b.
+53 entries; chain intact; head fingerprint 97be335bef84cdff8d0d385b7dbd41ea036abe1238ad4241a3aad3e8fe75b28d.
 
 | No. | Time (UTC) | Member | Process | Hours | What | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -91,6 +91,7 @@ SEN0401 Special Topics: Blockchain · 2026-2027 Fall · Proposal · Method: BRSF
 | 50 | 2026-12-06 18:49 | Malak Alfakavi | Verification | 0.25 | Team lead correction, following the instructor's rule to log only real hours: in PR #12 the batch issuance test file was deleted 15 minutes after upload and is not in the project, and GitHub shows no review by this member on PR #11; only the report and 56 test lines remain, so 1.5 of the 3.5 hours in entry 37 are supported and 2 hours should not be counted. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/12/commits |
 | 51 | 2026-12-06 22:16 | Ujala Ali Qureshi | Validation | 0.75 | Designed and configured the anonymous 7-question workshop feedback form for the IKU Computer Club trial (Objective O1 speed and usability), generated and tested the QR code on mobile, wrote docs/reports/workshop-feedback-form.md and opened PR #40. Logged by the team lead at Ujala's request. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/40 |
 | 52 | 2026-12-07 18:41 | Raghd Alfakavi | Validation | 2.5 | Ran the live pilot at the IKU Computer Club workshop with the event coordinator and three student verifiers: issued a 12-certificate batch on Sepolia from issue.html in one transaction (tx 0x18ef0c351fdc147af295fe1b8203ac12131883af32509c4806cc2360faa18c27), measured O3 = 47 s from CSV upload to ZIP and O1 = 0.14 s verifying on 5G mobile data with Wi-Fi off, collected feedback through the workshop form, and wrote docs/reports/pilot-2026-12-07.md with phone screenshots (PR #43). | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/43 |
+| 53 | 2026-12-08 19:34 | Ujala Ali Qureshi | Validation | 0.75 | Exported and analyzed the 6 pilot workshop feedback responses, inspected scale-inversion outliers, authored docs/reports/workshop-feedback-results.md, and committed CSV plus summary chart evidence in PR #45. | https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/45 |
 
 ## 1. Mission
 

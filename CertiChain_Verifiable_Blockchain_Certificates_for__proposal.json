@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-07T18:43:49.662Z",
+ "saved": "2026-12-08T19:34:14.623Z",
  "proposal": {
   "course": "SEN0401",
   "semester": "2026-2027 Fall",
@@ -865,6 +865,20 @@
     "ref": "",
     "prev": "f433f9993fdace6b0bf9b958d7109f48316279a81b95066d2ecf05ba14735913",
     "hash": "4d6e9aa56c59e0f6228d6a08ab3c840afc9526fd4dfc4073a47334dd9446778b"
+   },
+   {
+    "seq": 53,
+    "ts": "2026-12-08T19:34:10.135Z",
+    "member": "Ujala Ali Qureshi",
+    "process": "P11",
+    "story": "S3",
+    "hours": 0.75,
+    "description": "Exported and analyzed the 6 pilot workshop feedback responses, inspected scale-inversion outliers, authored docs/reports/workshop-feedback-results.md, and committed CSV plus summary chart evidence in PR #45.",
+    "evidence": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/45",
+    "kind": "work",
+    "ref": "",
+    "prev": "4d6e9aa56c59e0f6228d6a08ab3c840afc9526fd4dfc4073a47334dd9446778b",
+    "hash": "97be335bef84cdff8d0d385b7dbd41ea036abe1238ad4241a3aad3e8fe75b28d"
    }
   ],
   "repo": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
