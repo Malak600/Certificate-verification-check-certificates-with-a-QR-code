@@ -5,7 +5,7 @@
  "stage": "final",
  "stageLabel": "Final submission",
  "stageFills": "Everything in the proposal, brought up to date, plus the delivered system's evidence: which stories were delivered, what each objective achieved, test results and the release, validation with end users, and lessons learned. The work log covers the whole term.",
- "saved": "2026-12-08T19:40:53.738Z",
+ "saved": "2026-12-08T19:59:20.095Z",
  "proposal": {
   "course": "SEN0401",
   "semester": "2026-2027 Fall",
@@ -1457,12 +1457,12 @@
   "repoCheck": {
    "ok": true,
    "result": "found",
-   "at": "2026-10-17T12:37:38.832Z",
+   "at": "2026-12-08T19:58:32.752Z",
    "full_name": "Malak600/Certificate-verification-check-certificates-with-a-QR-code",
    "html_url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
    "private": false,
    "created_at": "2026-10-17T12:10:33Z",
-   "pushed_at": "2026-10-17T12:11:36Z",
+   "pushed_at": "2026-12-08T19:49:58Z",
    "default_branch": "main",
    "id": 1423292175
   },
@@ -1561,12 +1561,354 @@
    }
   ],
   "importedFrom": {
-   "source": "CertiChain_final_submission.json",
-   "tool": "proposal_tool",
-   "version": "4.11.0",
-   "saved": "2026-12-08T19:37:41.844913Z",
+   "source": "submission.json",
+   "tool": "project_submission",
+   "version": "2.2.0",
+   "saved": "2026-12-08T19:40:53.738Z",
    "stage": "final",
-   "at": "2026-12-08T19:40:42.458Z"
-  }
+   "at": "2026-12-08T19:57:47.355Z"
+  },
+  "githubAccounts": {
+   "2200002676": "swammar7",
+   "2200002698": "raghad6-3",
+   "2200002701": "Malak600",
+   "2200009092": "sin0mh",
+   "2400003598": "ujalaaliqureshi"
+  },
+  "githubEvidence": {
+   "at": "2026-12-08T19:58:32.092Z",
+   "repo": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
+   "findings": [
+    [
+     "warn",
+     "5 evidence link(s) point outside your repository; the examiner grades the work in your repository."
+    ]
+   ],
+   "members": [
+    {
+     "name": "Malak Alfakavi",
+     "account": "Malak600",
+     "commits": 76,
+     "logs": 12
+    },
+    {
+     "name": "Raghd Alfakavi",
+     "account": "raghad6-3",
+     "commits": 26,
+     "logs": 11
+    },
+    {
+     "name": "Mohammed Ammar",
+     "account": "swammar7",
+     "commits": 27,
+     "logs": 8
+    },
+    {
+     "name": "Mohamad Mahfouz Khalil",
+     "account": "sin0mh",
+     "commits": 19,
+     "logs": 6
+    },
+    {
+     "name": "Ujala Ali Qureshi",
+     "account": "ujalaaliqureshi",
+     "commits": 7,
+     "logs": 7
+    }
+   ],
+   "links": [
+    {
+     "where": "Work log entry 1 (Malak Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 2 (Raghd Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 3 (Mohammed Ammar)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 4 (Mohamad Mahfouz Khalil)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 5 (Malak Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/3",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 6 (Malak Alfakavi)",
+     "url": "https://sepolia.etherscan.io/address/0x7B40B303bD39685Ed6f7A236ff7E8F21D5D6B860#code",
+     "state": "outside"
+    },
+    {
+     "where": "Work log entry 7 (Malak Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/6",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 8 (Mohammed Ammar)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/4",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 9 (Mohamad Mahfouz Khalil)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/5",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 10 (Raghd Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/tree/main/web",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 11 (Mohammed Ammar)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/4",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 12 (Mohamad Mahfouz Khalil)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/5",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 13 (Raghd Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/tree/main/web",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 14 (Malak Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/9",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 15 (Malak Alfakavi)",
+     "url": "https://malak600.github.io/Certificate-verification-check-certificates-with-a-QR-code/web/verify.html",
+     "state": "outside"
+    },
+    {
+     "where": "Work log entry 16 (Malak Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/10",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 18 (Raghd Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/tree/main/web",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 19 (Ujala Ali Qureshi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/commit/d11a671",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 20 (Ujala Ali Qureshi)",
+     "url": "https://sepolia.etherscan.io/tx/0xa9eaf81cdb29cb161c4cab6c60622740bc391e8432abf389cdad6a1158f1f9a4",
+     "state": "outside"
+    },
+    {
+     "where": "Work log entry 21 (Raghd Alfakavi)",
+     "url": "https://sepolia.etherscan.io/tx/0xa9eaf81cdb29cb161c4cab6c60622740bc391e8432abf389cdad6a1158f1f9a4",
+     "state": "outside"
+    },
+    {
+     "where": "Work log entry 22 (Raghd Alfakavi)",
+     "url": "https://sepolia.etherscan.io/tx/0x73cd25d01cc15d01292e4002eac1f5dc0a37090266486ad08a1d571d239f9034",
+     "state": "outside"
+    },
+    {
+     "where": "Work log entry 24 (Raghd Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/commit/94e8ea3",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 30 (Mohammed Ammar)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/commit/75ba647",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 32 (Mohammed Ammar)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/1",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 33 (Mohammed Ammar)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/2",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 34 (Mohammed Ammar)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/3",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 35 (Mohammed Ammar)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/9",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 36 (Mohamad Mahfouz Khalil)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/commit/d1ac7c4",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 37 (Mohamad Mahfouz Khalil)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/12",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 38 (Ujala Ali Qureshi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/25",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 39 (Ujala Ali Qureshi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/26",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 40 (Ujala Ali Qureshi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/27",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 45 (Malak Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/26",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 47 (Raghd Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/31",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 48 (Malak Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/30",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 49 (Raghd Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/35",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 50 (Malak Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/12/commits",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 51 (Ujala Ali Qureshi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/40",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 52 (Raghd Alfakavi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/43",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 53 (Ujala Ali Qureshi)",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/45",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S1",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S2",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/contracts/test/CertificateRegistry.test.js",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S3",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S4",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/dry-run-2026-12-04.md",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S5",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/commit/cc8bec5",
+     "state": "found"
+    },
+    {
+     "where": "Delivery of story S6",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S7",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/11",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S8",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/contracts/contracts/CertificateRegistry.sol",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O1",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O2",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/actions/runs/47861411453",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O3",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O4",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/actions/runs/47861411453",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O5",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/contracts/contracts/CertificateRegistry.sol",
+     "state": "in repository"
+    },
+    {
+     "where": "Test report",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/actions/runs/47861411453",
+     "state": "in repository"
+    },
+    {
+     "where": "Release",
+     "url": "https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/releases/tag/v1.0",
+     "state": "in repository"
+    }
+   ],
+   "release": {
+    "tag": "v1.0",
+    "found": true,
+    "kind": "tag"
+   },
+   "ok": true,
+   "defaultBranch": "main",
+   "pushedAt": "2026-12-08T19:49:58Z",
+   "commits": 162,
+   "evidenceKeys": {
+    "releaseTagged": "Release=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/releases/tag/v1.0",
+    "testsReported": "Test report=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/actions/runs/47861411453",
+    "storiesDelivered": "Delivery of story S1=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md|Delivery of story S2=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/contracts/test/CertificateRegistry.test.js|Delivery of story S3=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md|Delivery of story S4=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/dry-run-2026-12-04.md|Delivery of story S5=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/commit/cc8bec5|Delivery of story S6=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md|Delivery of story S7=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/pull/11|Delivery of story S8=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/contracts/contracts/CertificateRegistry.sol",
+    "objectivesAchieved": "Result of objective O1=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md|Result of objective O2=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/actions/runs/47861411453|Result of objective O3=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/docs/reports/pilot-2026-12-07.md|Result of objective O4=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/actions/runs/47861411453|Result of objective O5=https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code/blob/main/contracts/contracts/CertificateRegistry.sol"
+   }
+  },
+  "submittedWith": "project_submission 2.2.0"
  }
 }
