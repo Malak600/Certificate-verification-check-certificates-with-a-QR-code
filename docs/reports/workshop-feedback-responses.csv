@@ -1,0 +1,7 @@
+Timestamp,How did you verify your certificate today?,"Did the verification page load smoothly and show your certificate as ""Valid""?",Roughly how fast did the verification result appear after opening the link or uploading the PDF?,How easy was it to verify your certificate without installing a crypto wallet or logging in?,"How clear was the information shown on the verification page (status, issuer, timestamp, and certificate details)?","Compared to a normal PDF certificate, how much more trustworthy does a QR/blockchain-verified certificate feel?","Did you notice any issues (for example, mobile browser delays or layout glitches), or do you have any suggestions to improve CertiChain?"
+12/7/2026 19:45:58,Scanned the QR code with my phone,"Yes, worked on the first try",Under 2 seconds,1,5,5,no
+12/7/2026 20:05:43,Scanned the QR code with my phone,"Yes, worked on the first try",Under 2 seconds,1,1,1,Yes
+12/7/2026 20:27:47,Both (QR code scan and PDF upload),"Yes, worked on the first try",Under 2 seconds,5,5,5,Everything worked perfectly 
+12/7/2026 20:47:11,Both (QR code scan and PDF upload),"Yes, worked on the first try",2 – 5 seconds,5,5,5,No i didn't notice any issue 
+12/7/2026 21:55:45,Both (QR code scan and PDF upload),"Yes, worked on the first try",Under 2 seconds,5,5,5,no
+12/7/2026 22:01:15,Both (QR code scan and PDF upload),"Yes, worked on the first try",Under 2 seconds,5,5,5,No
