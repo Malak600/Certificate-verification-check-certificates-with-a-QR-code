@@ -362,7 +362,7 @@ What worked: keeping only a salted hash on chain made privacy simple, and one is
 | Team members overloaded by capstone and other courses | High | Medium | Keep scope to the four areas, every module has a second member, and weekly 30-minute check-ins. |
 | Personal data accidentally leaks on chain | Low | High | Only salted hashes on chain; DoD criterion and test S8 check every release. |
 
-Repository: https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code — Confirmed on GitHub 2026-10-17 (public, created 2026-10-17)
+Repository: https://github.com/Malak600/Certificate-verification-check-certificates-with-a-QR-code — Confirmed on GitHub 2026-12-08 (public, created 2026-10-17)
 
 ## References
 
