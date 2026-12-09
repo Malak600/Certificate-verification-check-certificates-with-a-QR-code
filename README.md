@@ -126,12 +126,12 @@ python schema/tools/validate.py schema-samples
 
 | Date | Milestone |
 |---|---|
-| 22 Oct 2026 | Proposal submitted, repository set up, customer interview done ✅ |
+| 22 Oct 2026 | Proposal submitted, repository set up, customer interview Done ✅ |
 | 9 Nov 2026 | Smart contract with tests deployed on Sepolia ✅ (deployed 30 Oct) |
-| 23 Nov 2026 | Dashboard and certificate service issue a test batch end to end ✅ (done 20 Nov on Sepolia: [issue](https://sepolia.etherscan.io/tx/0xa9eaf81cdb29cb161c4cab6c60622740bc391e8432abf389cdad6a1158f1f9a4), [revoke](https://sepolia.etherscan.io/tx/0x73cd25d01cc15d01292e4002eac1f5dc0a37090266486ad08a1d571d239f9034)) |
-| 29 Nov 2026 | End-to-end test report and user guide |
-| 7 Dec 2026 | Trial at the IKU Computer Club's December workshop (date agreed with the club on 25 Nov) |
-| 10 Dec 2026 | Release v1.0, final test report and final submission |
+| 23 Nov 2026 | Dashboard and certificate service issue a test batch end to end ✅ (done 20 Nov on Sepolia: [issue](https://sepolia.etherscan.io/tx/0xa9eaf81cdb29cb161c4cab6c60622740bc391e8432abf389cdad6a1158f1f9a4), [revoke](https://sepolia.etherscan.io/tx/0x73cd25d01cc15d01292e4002eac1f5dc0a37090266486ad08a1d571d239f9034)) | Done ✅
+| 29 Nov 2026 | End-to-end test report and user guide |Done ✅
+| 7 Dec 2026 | Trial at the IKU Computer Club's December workshop (date agreed with the club on 25 Nov) | Done ✅
+| 10 Dec 2026 | Release v1.0, final test report and final submission | Done ✅
 
 ---
 
